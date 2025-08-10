@@ -1,9 +1,11 @@
 import {Component, Input} from '@angular/core';
 import {Message} from '../../models/message';
 
-@Component({ template: '' })
-export abstract class BaseMessageComponent {
-
-  @Input() message: Message;
-
+@Component({
+  selector: 'app-base-message',
+  templateUrl: './base-message.component.html',
+  styleUrls: ['./base-message.component.scss']
+})
+export class BaseMessageComponent {
+  @Input() message!: Message;
 }

@@ -16,6 +16,8 @@ import {HashLocationStrategy, LocationStrategy} from '@angular/common';
 import {MessagingComponent} from './messaging-challenge/components/messaging/messaging.component';
 import {MatCardModule} from '@angular/material/card';
 import {MatDialogModule} from '@angular/material/dialog';
+import {TextMessageComponent} from './messaging-challenge/components/text-message/text-message.component';
+import {BaseMessageComponent} from './messaging-challenge/components/base-message/base-message.component';
 
 @NgModule({
   imports: [
@@ -37,7 +39,9 @@ import {MatDialogModule} from '@angular/material/dialog';
   ],
   declarations: [
     AppComponent,
-    MessagingComponent
+    MessagingComponent,
+    TextMessageComponent,
+    BaseMessageComponent
   ],
   providers: [
     {

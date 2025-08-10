@@ -1,0 +1,8 @@
+<div class="message-container" [ngClass]="{
+    'from-anna': message.from === 'Anna'
+    }">
+  <img [src]="message.profilePictureUrl" class="profile-picture" alt="profile picture">
+  <div class="message-content">
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+.message-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 8px 8px 8px 8px;
+
+  .profile-picture {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .message-content {
+    display: inline-block;
+    padding: 4px;
+    word-wrap: break-word;
+    white-space: normal;
+    max-width: 100%;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: left;
+  }
+
+  &.from-anna {
+    flex-direction: row-reverse;
+    
+    .message-content {
+      background-color: #4267B2;;
+    }
+  }
+
+  &:not(.from-anna) {
+    .message-content {
+      background-color: #8D8E91;
+    }
+  }
+}
