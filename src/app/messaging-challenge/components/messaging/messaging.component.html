@@ -2,6 +2,7 @@
   <div class="fake-phone">
     <div *ngFor="let message of messages$ | async">
       <app-text-message
+        *ngIf="message.type === 'text'"
         [message]="message">
       </app-text-message>
     </div>
