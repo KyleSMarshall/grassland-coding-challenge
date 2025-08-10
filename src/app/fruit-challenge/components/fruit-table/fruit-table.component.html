@@ -46,6 +46,8 @@
                             [class.odd-row]="odd"
                             [class.even-row]="even"
                             [ngClass]="{ 'low-calories-high-sugar': isLowCalHighSugar(myRowData) }"
+                            (click)="openFruitModal(myRowData)"
+                            class="clickable-row">
                         ></tr>
                     </table>
                     <div class="loading-spinner-container" *ngIf="!!(viewModel.loadingFruit$|async)">

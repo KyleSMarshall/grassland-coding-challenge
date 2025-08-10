@@ -10,6 +10,10 @@
   justify-content: center;
 }
 
+.clickable-row {
+  cursor: pointer;
+}
+
 /* Alternating row background colors */
 .fruit-row.odd-row {
   background-color: #fff;

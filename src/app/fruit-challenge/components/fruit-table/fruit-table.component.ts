@@ -4,7 +4,8 @@ import {FormControl} from '@angular/forms';
 import {Fruit} from '../../models/fruit';
 import {combineLatest, Observable} from 'rxjs';
 import {map, startWith, debounceTime, distinctUntilChanged} from 'rxjs/operators'
-
+import {MatDialog} from '@angular/material/dialog';
+import { FruitDetailModalComponent } from '../fruit-detail-modal/fruit-detail-modal/fruit-detail-modal.component';
 
 @Component({
   selector: 'app-fruit-table',
@@ -70,5 +71,19 @@ export class FruitTableComponent implements OnInit {
 
   isLowCal(row: Fruit): boolean {
     return row.nutritions.calories <= 50;
+  }
+
+
+  dialog = inject(MatDialog);
+  // If I have time, go back and add the image service to get freely-licenced fruit image urls
+  //fruitImageService = inject(FruitImageService);
+
+  openFruitModal(fruit: Fruit) {
+    const imageUrl = '';
+    this.dialog.open(FruitDetailModalComponent, {
+      width: '600px',
+      height: '500px',
+      data: { fruit, imageUrl }
+    });
   }
 }
