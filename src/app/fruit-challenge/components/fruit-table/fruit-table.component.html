@@ -6,7 +6,20 @@
                     <mat-card-title>Grassland Ventures Fruit Database:</mat-card-title>
                 </mat-card-header>
                 <mat-card-content>
-                    <table class="mat-table" mat-table [dataSource]="viewModel.fruitData$">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Filter fruits</mat-label>
+                        <input matInput type="text" placeholder="Type to filter..." [formControl]="filterControl" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Sort by</mat-label>
+                        <mat-select [formControl]="sortControl">
+                            <mat-option value="nameAsc">Name Ascending</mat-option>
+                            <mat-option value="nameDesc">Name Descending</mat-option>
+                            <mat-option value="carbAsc">Carbohydrates Ascending</mat-option>
+                            <mat-option value="carbDesc">Carbohydrates Descending</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <table class="mat-table" mat-table [dataSource]="dataSource$ | async" matSort>
                         <mat-text-column name="name"></mat-text-column>
                         <mat-text-column name="id"></mat-text-column>
                         <mat-text-column name="genus"></mat-text-column>

@@ -1,5 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, inject} from '@angular/core';
 import {FruitTableViewModel} from './fruit-table-view-model';
+import {FormControl} from '@angular/forms';
+import {Fruit} from '../../models/fruit';
+import {combineLatest, Observable} from 'rxjs';
+import {map, startWith, debounceTime, distinctUntilChanged} from 'rxjs/operators'
+
 
 @Component({
   selector: 'app-fruit-table',
@@ -10,10 +15,52 @@ import {FruitTableViewModel} from './fruit-table-view-model';
 export class FruitTableComponent implements OnInit {
   columnsToDisplay = ['id', 'name', 'genus', 'calories', 'carbohydrates', 'sugar'];
 
-  constructor(public viewModel: FruitTableViewModel) {
+  viewModel = inject(FruitTableViewModel);
 
-  }
+  filterControl = new FormControl('');
+  sortControl = new FormControl('nameAsc');
 
+  dataSource$: Observable<Fruit[]>;
+  
   ngOnInit(): void {
+    this.dataSource$ = combineLatest([
+      this.viewModel.fruitData$,
+      this.filterControl.valueChanges.pipe(
+        startWith(''),
+        debounceTime(300),
+        distinctUntilChanged()
+      ),
+      this.sortControl.valueChanges.pipe(
+        startWith(this.sortControl.value),
+        debounceTime(300),
+        distinctUntilChanged()
+      )
+    ]).pipe(
+      map(([fruits, filterValue, sortValue]) => {
+        // Handle text input filtering 
+        const filtered = (fruits || []).filter(fruit => {
+          const fv = filterValue.trim().toLowerCase();
+          return fruit.name.toLowerCase().includes(fv) ||
+                 fruit.family.toLowerCase().includes(fv) ||
+                 fruit.genus.toLowerCase().includes(fv) ||
+                 fruit.order.toString().includes(fv);
+        });
+        // Handle sorting from dropdown selectors
+        const sorted = [...filtered].sort((a, b) => {
+          switch (sortValue) {
+            case 'nameAsc':
+              return a.name.localeCompare(b.name);
+            case 'nameDesc':
+              return b.name.localeCompare(a.name);
+            case 'carbAsc':
+              return a.nutritions.carbohydrates - b.nutritions.carbohydrates;
+            case 'carbDesc':
+              return b.nutritions.carbohydrates - a.nutritions.carbohydrates;
+          }
+        });
+
+        return sorted;
+      })
+    );
   }
 }
