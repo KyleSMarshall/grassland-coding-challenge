@@ -6,16 +6,48 @@
                     <mat-card-title>Grassland Ventures Fruit Database:</mat-card-title>
                 </mat-card-header>
                 <mat-card-content>
-                    <table class="mat-table" mat-table [dataSource]="viewModel.fruitData$">
+                    <mat-form-field appearance="outline">
+                        <mat-label>Filter fruits</mat-label>
+                        <input matInput type="text" placeholder="Type to filter..." [formControl]="filterControl" />
+                    </mat-form-field>
+                    <mat-form-field appearance="outline">
+                        <mat-label>Sort by</mat-label>
+                        <mat-select [formControl]="sortControl">
+                            <mat-option value="nameAsc">Name Ascending</mat-option>
+                            <mat-option value="nameDesc">Name Descending</mat-option>
+                            <mat-option value="carbAsc">Carbohydrates Ascending</mat-option>
+                            <mat-option value="carbDesc">Carbohydrates Descending</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+                    <table class="mat-table" mat-table [dataSource]="dataSource$ | async" matSort>
                         <mat-text-column name="name"></mat-text-column>
                         <mat-text-column name="id"></mat-text-column>
                         <mat-text-column name="genus"></mat-text-column>
                         <ng-container matColumnDef="calories">
                             <th mat-header-cell *matHeaderCellDef> Calories</th>
-                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.calories}} </td>
+                            <td mat-cell *matCellDef="let fruit" 
+                            [ngClass]="{ 'low-calories': isLowCal(fruit) }">
+                                {{fruit.nutritions.calories}}
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="carbohydrates">
+                            <th mat-header-cell *matHeaderCellDef> Carbohydrates</th>
+                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.carbohydrates}} </td>
+                        </ng-container>
+                        <ng-container matColumnDef="sugar">
+                            <th mat-header-cell *matHeaderCellDef> Sugar</th>
+                            <td mat-cell *matCellDef="let fruit"> {{fruit.nutritions.sugar}} </td>
                         </ng-container>
                         <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
-                        <tr mat-row *matRowDef="let myRowData; columns: columnsToDisplay"></tr>
+                        <tr 
+                            mat-row 
+                            *matRowDef="let myRowData; let odd = odd; let even = even; columns: columnsToDisplay"
+                            class="fruit-row clickable-row"
+                            [class.odd-row]="odd"
+                            [class.even-row]="even"
+                            [ngClass]="{ 'low-calories-high-sugar': isLowCalHighSugar(myRowData) }"
+                            (click)="openFruitModal(myRowData)">
+                        ></tr>
                     </table>
                     <div class="loading-spinner-container" *ngIf="!!(viewModel.loadingFruit$|async)">
                         <mat-progress-spinner mode="indeterminate" color="primary"></mat-progress-spinner>

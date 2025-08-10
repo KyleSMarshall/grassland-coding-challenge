@@ -1,0 +1,75 @@
+<div class="header-wrapper d-flex flex-row justify-content-between align-items-center">
+    <h2 mat-dialog-title class="fruit-title d-flex mb-0 align-items-center">Name: {{ fruit?.name }}</h2>
+    <button class="d-flex align-items-center" mat-stroked-button (click)="close()" aria-label="Close dialog">
+        Close
+    </button>
+</div>
+<mat-dialog-content class="fruit-dialog-content d-flex flex-column">
+    <!-- Hero image under the title -->
+    <div class="hero d-flex justify-content-center">
+        <img
+            src="../../../../../assets/default_fruit_modal_image.jpg"
+            alt="{{ fruit?.name }} image"
+            class="hero-img"
+            loading="lazy"
+            width="300px"
+            height="200px"
+        />
+    </div>
+    <div class="cards-grid d-flex flex-row" role="group">
+        <section class="card nomenclature d-flex">
+            <h3 class="card-info-heading">Scientific Nomenclature</h3>
+            <table class="info-table">
+                <tbody>
+                <tr>
+                    <th scope="row">Name</th>
+                    <td>{{ fruit?.name || '—' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Genus</th>
+                    <td>{{ fruit?.genus || '—' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Family</th>
+                    <td>{{ fruit?.family || '—' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Order</th>
+                    <td>{{ fruit?.order || '—' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">ID</th>
+                    <td>{{ fruit?.id ?? '—' }}</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="card nutrition d-flex">
+            <h3 class="card-nutrition-heading">Nutrition Facts</h3>
+            <table class="nutri-table">
+                <tbody>
+                <tr>
+                    <th scope="row">Calories</th>
+                    <td>{{ fruit?.nutritions?.calories ?? '—' }}</td>
+                </tr>
+                <tr>
+                    <th scope="row">Carbohydrates</th>
+                    <td>{{ fruit?.nutritions?.carbohydrates ?? '—' }} g</td>
+                </tr>
+                <tr>
+                    <th scope="row">Sugar</th>
+                    <td>{{ fruit?.nutritions?.sugar ?? '—' }} g</td>
+                </tr>
+                <tr>
+                    <th scope="row">Protein</th>
+                    <td>{{ fruit?.nutritions?.protein ?? '—' }} g</td>
+                </tr>
+                <tr>
+                    <th scope="row">Fat</th>
+                    <td>{{ fruit?.nutritions?.fat ?? '—' }} g</td>
+                </tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</mat-dialog-content>

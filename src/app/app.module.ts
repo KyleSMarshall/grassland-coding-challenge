@@ -15,6 +15,10 @@ import {AppRoutingModule} from './app-routing.module';
 import {HashLocationStrategy, LocationStrategy} from '@angular/common';
 import {MessagingComponent} from './messaging-challenge/components/messaging/messaging.component';
 import {MatCardModule} from '@angular/material/card';
+import {MatDialogModule} from '@angular/material/dialog';
+import {TextMessageComponent} from './messaging-challenge/components/text-message/text-message.component';
+import {BaseMessageComponent} from './messaging-challenge/components/base-message/base-message.component';
+import {ImageMessageComponent} from './messaging-challenge/components/image-message/image-message.component';
 
 @NgModule({
   imports: [
@@ -31,11 +35,15 @@ import {MatCardModule} from '@angular/material/card';
     MatButtonModule,
     RouterModule,
     MatMenuModule,
-    MatCardModule
+    MatCardModule,
+    MatDialogModule
   ],
   declarations: [
     AppComponent,
-    MessagingComponent
+    MessagingComponent,
+    TextMessageComponent,
+    BaseMessageComponent,
+    ImageMessageComponent
   ],
   providers: [
     {
