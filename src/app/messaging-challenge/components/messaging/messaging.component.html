@@ -5,6 +5,11 @@
         *ngIf="message.type === 'text'"
         [message]="message">
       </app-text-message>
+
+      <app-image-message
+        *ngIf="message.type === 'image'"
+        [message]="message">
+      </app-image-message>
     </div>
   </div>
 </div>

@@ -5,9 +5,10 @@ export class ImageMessage extends Message {
   constructor(
     public readonly from: string,
     public readonly profilePictureUrl: string,
-    public readonly content: string // For simplicity, this is just a string url to the image in the assets folder
+    public readonly content: string, // For simplicity, this is just a string url to the image in the assets folder
+    readonly type = 'image' as const,
   ) {
-    super(from, profilePictureUrl, content);
+    super(from, profilePictureUrl, content, type);
   }
 
 }

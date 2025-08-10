@@ -18,6 +18,7 @@ import {MatCardModule} from '@angular/material/card';
 import {MatDialogModule} from '@angular/material/dialog';
 import {TextMessageComponent} from './messaging-challenge/components/text-message/text-message.component';
 import {BaseMessageComponent} from './messaging-challenge/components/base-message/base-message.component';
+import {ImageMessageComponent} from './messaging-challenge/components/image-message/image-message.component';
 
 @NgModule({
   imports: [
@@ -41,7 +42,8 @@ import {BaseMessageComponent} from './messaging-challenge/components/base-messag
     AppComponent,
     MessagingComponent,
     TextMessageComponent,
-    BaseMessageComponent
+    BaseMessageComponent,
+    ImageMessageComponent
   ],
   providers: [
     {

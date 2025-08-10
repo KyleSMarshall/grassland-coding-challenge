@@ -8,7 +8,7 @@ export class TextMessage extends Message {
     public readonly content: string,
     readonly type = 'text' as const,
   ) {
-    super(from, profilePictureUrl, content);
+    super(from, profilePictureUrl, content, type);
   }
 
 }
