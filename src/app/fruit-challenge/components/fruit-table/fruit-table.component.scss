@@ -9,3 +9,25 @@
   width: 100%;
   justify-content: center;
 }
+
+/* Alternating row background colors */
+.fruit-row.odd-row {
+  background-color: #fff;
+}
+.fruit-row.even-row {
+  background-color: #fafafa;
+}
+
+/* Right align text in last column */
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+/* Calorie and Carbohydrate Conditional Styles */
+td.low-calories {
+  font-weight: bold;
+}
+tr.low-calories-high-sugar {
+  background-color: #31BF5D !important;
+}

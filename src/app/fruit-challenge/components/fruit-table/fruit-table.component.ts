@@ -63,4 +63,12 @@ export class FruitTableComponent implements OnInit {
       })
     );
   }
+
+  isLowCalHighSugar(row: Fruit): boolean {
+    return row.nutritions.calories <= 50 && row.nutritions.sugar >= 8;
+  }
+
+  isLowCal(row: Fruit): boolean {
+    return row.nutritions.calories <= 50;
+  }
 }
